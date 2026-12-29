@@ -1,4 +1,4 @@
-"""Experiment 14, step 1: distances and the sets of centers that do not need the solver. See README.md.
+"""Experiment 14, step 1: distances and the sets of centers that do not need the solver. See DESIGN.md.
 
 OMP_NUM_THREADS=1 python centers.py FOLDER [workers] [--quick | --nets]   (--nets writes only the distances)
 """

@@ -1,4 +1,4 @@
-"""Experiment 14, step 2: coverings from the integer program. Needs scipy (1.18.1 used). See README.md.
+"""Experiment 14, step 2: coverings from the integer program. Needs scipy (1.18.1 used). See DESIGN.md.
 
 OMP_NUM_THREADS=1 python solver.py FOLDER [workers] [--quick]   -> solver.csv, FOLDER/ilp-*.npz
 """

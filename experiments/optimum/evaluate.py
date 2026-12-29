@@ -1,4 +1,4 @@
-"""Experiment 14, step 3: error of D(q) with one assignment rule for every set of centers. See README.md.
+"""Experiment 14, step 3: error of D(q) with one assignment rule for every set of centers. See DESIGN.md.
 
 python evaluate.py FOLDER [--quick]   -> errors.csv, boxes.csv
 """

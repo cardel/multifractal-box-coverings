@@ -25,6 +25,12 @@ In the CSV files, `err_max` is the largest absolute error of D(q) over integer q
 
 A full run of `mechanism` also writes `variance.csv`, and one of `robustness` writes `fit.csv`. They hold goodness-of-fit measures that the article does not use, and they are not included.
 
+## Designs
+
+Six folders have a `DESIGN.md`, written before the run it describes, with the tests and the reading of each outcome. A note at the top gives the commits of the design and of the first results, and says what was removed from the copy. The commits belong to a private repository, so the dates cannot be checked from here. The designs number the experiments in the order in which they were run. Numbers 11 and 12 are not part of this article. The design of experiment 9, the comparison with Liu et al., is in `robustness`.
+
+Kiro, named in two designs, is an AI agent of AWS that reviewed them before the runs.
+
 ## Requirements
 
 Python 3.12 or later, a C compiler and the packages in `requirements.txt`. One of them is [lamFria](https://github.com/cardel/lamFria), fixed at one commit, which has the flower generator and the two metaheuristics of the thesis.

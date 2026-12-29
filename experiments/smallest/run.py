@@ -1,4 +1,4 @@
-"""Experiment 10, see README.md. Needs ../boxes/cover.so.
+"""Experiment 10, see DESIGN.md. Needs ../boxes/cover.so.
 
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python run.py [workers] [--quick | --tables]
 -> errors.csv, gaps.csv and results-tables.md

@@ -1,4 +1,4 @@
-"""Experiment 13: tables and tests of the article. python analyze.py [quick-]   -> results-tables.md"""
+"""Experiment 13: tables and tests of DESIGN.md. python analyze.py [quick-]   -> results-tables.md"""
 import csv, sys
 from collections import defaultdict
 from pathlib import Path

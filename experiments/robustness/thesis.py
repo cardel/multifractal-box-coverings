@@ -1,4 +1,4 @@
-"""Experiment 8, see README.md: centers of the 2018 thesis heuristics against random centers.
+"""Experiment 8, see DESIGN.md: centers of the 2018 thesis heuristics against random centers.
 
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python thesis.py [workers] [--quick]   -> thesis.csv
 """

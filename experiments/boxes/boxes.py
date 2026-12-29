@@ -1,4 +1,4 @@
-"""Does a covering with fewer boxes give a more accurate D(q)? See README.md.
+"""Does a covering with fewer boxes give a more accurate D(q)? See DESIGN.md.
 
 gcc -O3 -march=native -shared -fPIC -o cover.so cover.c -lm
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python boxes.py [workers] [--quick]   -> boxes.csv

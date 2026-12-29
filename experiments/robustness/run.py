@@ -1,4 +1,4 @@
-"""Experiments 6 and 7, see README.md. Needs ../boxes/cover.so.
+"""Experiments 6 and 7, see DESIGN.md. Needs ../boxes/cover.so.
 
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python run.py [workers] [--quick | --held-out]
 -> errors.csv (one row per rule and radii used), fit.csv (R squared), curves.csv (D(q))

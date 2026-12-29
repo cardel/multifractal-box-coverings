@@ -1,4 +1,4 @@
-"""Published metaheuristics for box covering by colouring, and the ball searches of ../boxes. See README.md."""
+"""Published metaheuristics for box covering by colouring, and the ball searches of ../boxes. See DESIGN.md."""
 import ctypes, sys
 from pathlib import Path
 

@@ -1,4 +1,4 @@
-"""Experiment 13. See README.md.
+"""Experiment 13. See DESIGN.md.
 
 gcc -O3 -march=native -shared -fPIC -o color.so color.c -lm
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python run.py [workers] [--quick]   -> errors.csv, boxes.csv
