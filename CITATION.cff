@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the article and this archive."
+title: "Box coverings and generalized dimensions: code and data"
+type: software
+authors:
+  - family-names: "Delgado S."
+    given-names: "Carlos A."
+    affiliation: "Universidad del Valle"
+version: "1.0.0"
+license: Apache-2.0
+keywords:
+  - complex networks
+  - multifractal analysis
+  - generalized dimensions
+  - box covering
+  - metaheuristics
