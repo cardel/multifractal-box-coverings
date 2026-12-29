@@ -1,4 +1,4 @@
 numpy==2.6.0
 igraph==1.0.0
 scipy==1.18.1
-lamfria @ git+https://github.com/cardel/lamFria@581335a805a25b3ce95ee72cb4324c1e6ac68a46
+lamfria==3.0.0

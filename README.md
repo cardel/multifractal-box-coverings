@@ -33,7 +33,7 @@ Kiro, named in two designs, is an AI agent of AWS that reviewed them before the 
 
 ## Requirements
 
-Python 3.12 or later, a C compiler and the packages in `requirements.txt`. One of them is [lamFria](https://github.com/cardel/lamFria), fixed at one commit, which has the flower generator and the two metaheuristics of the thesis.
+Python 3.12 or later, a C compiler and the packages in `requirements.txt`. One of them is [lamFria](https://github.com/cardel/lamFria), version 3.0.0 on PyPI, which has the flower generator and the two metaheuristics of the thesis.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
