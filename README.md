@@ -10,9 +10,10 @@ The experiments compare the generalized dimensions D(q) estimated from box cover
 |---|---|---|
 | `experiments/boxes` | strategies on set A | `boxes.csv` |
 | `experiments/mechanism` | fewest boxes against the median on set B; box sizes and number of coverings | `errors.csv` |
-| `experiments/robustness` | one radius less, choice by box sizes, metaheuristics of the 2018 thesis | `errors.csv`, `curves.csv`, `thesis.csv` |
+| `experiments/robustness` | one radius less, choice by box sizes, centers chosen by degree and distance (appendix) | `errors.csv`, `curves.csv`, `thesis.csv` |
 | `experiments/smallest` | change of the covering at one radius; ideal covering | `errors.csv`, `gaps.csv` |
 | `experiments/heuristics` | five metaheuristics on set C | `errors.csv`, `boxes.csv` |
+| `experiments/population` | population size of the genetic algorithm on set C | `errors.csv`, `boxes.csv` |
 | `experiments/optimum` | integer program on set D | `solver.csv`, `errors.csv`, `boxes.csv`, `data/` |
 | `experiments/authors` | comparison with Liu et al. (2015) | `liu2015.csv` |
 | `figures` | the two figures, as pgfplots sources | |
@@ -27,13 +28,13 @@ A full run of `mechanism` also writes `variance.csv`, and one of `robustness` wr
 
 ## Designs
 
-Six folders have a `DESIGN.md`, written before the run it describes, with the tests and the reading of each outcome. A note at the top gives the commits of the design and of the first results, and says what was removed from the copy. The commits belong to a private repository, so the dates cannot be checked from here. The designs number the experiments in the order in which they were run. Numbers 11 and 12 are not part of this article. The design of experiment 9, the comparison with Liu et al., is in `robustness`.
+Seven folders have a `DESIGN.md`, written before the run it describes, with the tests and the reading of each outcome. A note at the top gives the commits of the design and of the first results, and says what was removed from the copy. The commits belong to a private repository, so the dates cannot be checked from here. The designs number the experiments in the order in which they were run. Numbers 11 and 12 are not part of this article. The design of experiment 9, the comparison with Liu et al., is in `robustness`.
 
 Kiro, named in two designs, is an AI agent of AWS that reviewed them before the runs.
 
 ## Requirements
 
-Python 3.12 or later, a C compiler and the packages in `requirements.txt`. One of them is [lamFria](https://github.com/cardel/lamFria), version 3.0.0 on PyPI, which has the flower generator and the two metaheuristics of the thesis.
+Python 3.12 or later, a C compiler and the packages in `requirements.txt`. One of them is [lamFria](https://github.com/cardel/lamFria), version 3.0.0 on PyPI, which has the flower generator and the two metaheuristics that choose centers by degree and distance.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
@@ -50,7 +51,7 @@ make tables figures
 | `make tables` | writes the tables again from the CSV files |
 | `make figures` | writes the two figures again |
 | `make optimum-check` | rebuilds the distances of set D (about 350 MB), evaluates the stored centers and compares the errors with the published ones |
-| `make quick` | runs a short version of five experiments, in files whose names start with `quick` |
+| `make quick` | runs a short version of six experiments, in files whose names start with `quick` |
 
 Run `make lib` first. A full run is then started inside each folder with `python run.py [workers]`, or `boxes.py`, `thesis.py` and `liu2015.py`. It replaces the CSV files. Set `OMP_NUM_THREADS=1` and `OPENBLAS_NUM_THREADS=1` first, because the programs already use one process per job. The seeds are fixed in the code.
 

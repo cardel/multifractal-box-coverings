@@ -16,7 +16,7 @@ lib: $(LIBS)
 tables: lib
 	for d in boxes mechanism robustness; do (cd $(X)/$$d && $(PY) analyze.py > results-tables.md) || exit 1; done
 	cd $(X)/smallest && $(PY) run.py --tables
-	for d in heuristics optimum; do (cd $(X)/$$d && $(PY) analyze.py > /dev/null) || exit 1; done
+	for d in heuristics population optimum; do (cd $(X)/$$d && $(PY) analyze.py > /dev/null) || exit 1; done
 
 figures:
 	cd $(X)/smallest && $(PY) figure.py
@@ -24,7 +24,7 @@ figures:
 
 quick: lib
 	cd $(X)/boxes && $(PY) boxes.py 2 --quick
-	for d in mechanism robustness smallest heuristics; do (cd $(X)/$$d && $(PY) run.py 2 --quick) || exit 1; done
+	for d in mechanism robustness smallest heuristics population; do (cd $(X)/$$d && $(PY) run.py 2 --quick) || exit 1; done
 
 optimum-check: lib
 	mkdir -p check && cp $(X)/optimum/data/*.npz check/
