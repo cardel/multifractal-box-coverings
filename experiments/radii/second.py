@@ -1,4 +1,4 @@
-"""Tables asked for by the second round of reviews. Unplanned; no new covering is computed.
+"""Tables asked for by the second round of reviews. Unplanned; the ratios against the median and the split by the largest radius were asked for by the third round. No new covering is computed.
 
 python second.py   -> second-tables.md
 """
@@ -57,9 +57,9 @@ for lab, S, N in (("A and B", P, NP), ("E", E, NE)):
 table("Ideal covering against the fewest boxes of the pool, largest error", ["Set", "Radii", "Family", "Networks", "Ideal", "Fewest", "Mean diff.", "Hodges-Lehmann (95%)", "Ideal lower / equal / larger", "p"], rows)
 
 # Mechanism: the fit is linear, so D_A - D_B at q is the slope of the difference of the ordinates.
-for lab, S, N, mode in (("E", E, NE, "k<n"), ("E", E, NE, "k<=n"), ("C", C, NC, "k<=n")):
+for lab, S, N, mode in (("E", E, NE, "k<n"), ("E", E, NE, "k<=n"), ("C", C, NC, "k<=n"), ("C", C, NC, "article")):
     rows, gap = [], 0
-    for a, b in META + POOL[:2]:
+    for a, b in META + [(a, b.replace("fewest", "median")) for a, b in META] + POOL[:2]:
         first, last, change, tilt, bias = [], [], [], [], []
         for n in N:
             za, zb = (list(S[n, m].values()) for m in (a, b)); sc = A.choose(n, za[0], mode); r = sorted(sc); w = np.where(Q == 1, 1, Q - 1)
@@ -67,8 +67,17 @@ for lab, S, N, mode in (("E", E, NE, "k<n"), ("E", E, NE, "k<=n"), ("C", C, NC, 
             y = np.array([(np.mean([z[i][1] for z in za], 0) - np.mean([z[i][1] for z in zb], 0)) / w for i in r]); x = np.log([sc[i] for i in r]); x -= x.mean()
             d = signed(S, n, a, mode).mean(0) - signed(S, n, b, mode).mean(0); gap = max(gap, np.abs(x @ y / (x @ x) - d).max()); change.append(d); tilt.append(y[-1] - y[0]); bias.append(signed(S, n, b, mode).mean(0))
         c, t, s = map(np.array, (change, tilt, bias)); q3 = (0, 2, 10); big = np.abs(c) > 1e-9
-        rows.append([a, b, f"{np.mean(first):.3f}", f"{np.mean(last):.3f}", int((np.array(first) < np.array(last) - 1e-9).sum()), *(f"{c[:, q].mean():+.3f} ({(c[:, q] < -1e-9).sum()})" for q in q3), *(f"{s[:, q].mean():+.3f} ({(s[:, q] < 0).sum()})" for q in q3), *(f"{(np.sign(t[:, q]) == np.sign(c[:, q]))[big[:, q]].sum()}/{big[:, q].sum()}" for q in q3)])
-    table(f"Mechanism, set {lab}, {mode} ({len(N)} networks; largest gap of the identity {gap:.1e})", ["A", "B", "Boxes A/B, smallest radius", "Boxes A/B, largest radius", "Ratio grows in", *(f"Change of D({q}) (falls in)" for q in (0, 2, 10)), *(f"Signed error of B at q={q} (too low in)" for q in (0, 2, 10)), *(f"Two end radii give the sign, q={q}" for q in (0, 2, 10))], rows)
+        rows.append([a, b, f"{np.mean(first):.3f}", f"{np.mean(last):.3f}", int((np.array(first) < np.array(last) - 1e-9).sum()), int((np.array(last) > 1 + 1e-9).sum()), *(f"{c[:, q].mean():+.3f} ({(c[:, q] < -1e-9).sum()})" for q in q3), *(f"{s[:, q].mean():+.3f} ({(s[:, q] < 0).sum()})" for q in q3), *(f"{(np.sign(t[:, q]) == np.sign(c[:, q]))[big[:, q]].sum()}/{big[:, q].sum()}" for q in q3)])
+    table(f"Mechanism, set {lab}, {mode} ({len(N)} networks; largest gap of the identity {gap:.1e})", ["A", "B", "Boxes A/B, smallest radius", "Boxes A/B, largest radius", "Ratio grows in", "More boxes than B at the largest radius in", *(f"Change of D({q}) (falls in)" for q in (0, 2, 10)), *(f"Signed error of B at q={q} (too low in)" for q in (0, 2, 10)), *(f"Two end radii give the sign, q={q}" for q in (0, 2, 10))], rows)
+rows = []
+for lab, S, N, mode in CASES:
+    for a, b in META:
+        d, more = [], []
+        for n in N:
+            r = max(A.choose(n, next(iter(S[n, a].values())), mode)); more.append(np.mean([z[r][0] for z in S[n, a].values()]) > np.mean([z[r][0] for z in S[n, b].values()]) + 1e-9)
+            d.append(OUT["largest"](signed(S, n, a, mode)) - OUT["largest"](signed(S, n, b, mode)))
+        d, more = np.array(d), np.array(more); rows.append([lab, mode, a, *(x for k in (more, ~more) for x in (int(k.sum()), int((d[k] > 1e-9).sum()), f"{d[k].mean():+.3f}" if k.any() else "--"))])
+table("Error of the searches, by whether they use more boxes than the best of the pool at the largest radius", ["Set", "Radii", "Search", "More boxes: networks", "worse in", "mean diff.", "Not more: networks", "worse in", "mean diff."], rows)
 table("Networks whose radii change between k<=n and k<n", ["Set", "Change", "Networks"], [[l, sum(A.choose(n, z, "k<=n") != A.choose(n, z, "k<n") for n in N for z in [next(iter(S[n, "ball_fewest"].values()))]), len(N)] for l, S, N in (("A and B", P, NP), ("C", C, NC), ("E", E, NE))])
 table("Exact D(0) and error of the fewest balls relative to it", ["Set", "Radii", "Flowers u=2", "Flowers u>2", "Minimal"], [[l, m, *(" to ".join(f"{100 * f(v):.0f} %" for f in (min, max)) for g in (lambda n: n.startswith("flower-2-"), lambda n: n[0] == "f" and not n.startswith("flower-2-"), lambda n: n[0] == "m") for v in [[OUT["largest"](signed(S, n, "ball_fewest", m)) / exact(n)[0] for n in N if g(n)]])] for l, S, N, m in CASES])
 (H / "second-tables.md").write_text("\n".join(out))

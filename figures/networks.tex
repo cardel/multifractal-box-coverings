@@ -2,16 +2,16 @@
 \definecolor{figblue}{HTML}{0072B2}\definecolor{figred}{HTML}{D55E00}\definecolor{figgreen}{HTML}{009E73}\definecolor{figpurple}{HTML}{8A4F7D}
 \begin{tikzpicture}
 \begin{scope}[shift={(0,0)}]
-\draw[black!45, densely dotted, line width=0.6pt] (0.68,-1.05) -- (-0.68,-1.05);
-\draw[black, line width=0.9pt] (-0.68,-1.05) -- (-1.10,0.25);
-\draw[black!45, densely dotted, line width=0.6pt] (-1.10,0.25) -- (0.00,1.05);
-\draw[black, line width=0.9pt] (0.00,1.05) -- (1.10,0.25);
-\draw[black, line width=0.9pt] (1.10,0.25) -- (0.68,-1.05);
-\fill[figred] (0.68,-1.05) circle (2.3pt);
+\draw[black, line width=0.9pt] (-0.68,-1.05) -- (0.68,-1.05);
+\draw[black!45, densely dotted, line width=0.6pt] (0.68,-1.05) -- (1.10,0.25);
+\draw[black, line width=0.9pt] (1.10,0.25) -- (-0.00,1.05);
+\draw[black!45, densely dotted, line width=0.6pt] (-0.00,1.05) -- (-1.10,0.25);
+\draw[black, line width=0.9pt] (-1.10,0.25) -- (-0.68,-1.05);
 \fill[figred] (-0.68,-1.05) circle (2.3pt);
+\fill[figred] (1.10,0.25) circle (2.3pt);
+\fill[figblue] (0.68,-1.05) circle (1.5pt);
+\fill[figblue] (-0.00,1.05) circle (1.5pt);
 \fill[figblue] (-1.10,0.25) circle (1.5pt);
-\fill[figblue] (0.00,1.05) circle (1.5pt);
-\fill[figblue] (1.10,0.25) circle (1.5pt);
 \node[font=\footnotesize, align=center] at (0,-2.35) {$(2,3)$-flower, $n=1$, $k=1$};
 \end{scope}
 \begin{scope}[shift={(4.6,0)}]

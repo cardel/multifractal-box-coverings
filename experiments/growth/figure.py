@@ -41,7 +41,7 @@ def draw(e, k, old, x0, y0, w, title, seed):
 
 
 def networks():
-    f1, f2, m1, m2 = flower(2, 3, 1), flower(2, 3, 2), minimal(2, 1), minimal(2, 2); g1 = ([(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)], [2, 5]); o = HEAD + [r"\begin{tikzpicture}"]
+    f1, f2, m1, m2 = flower(2, 3, 1), flower(2, 3, 2), minimal(2, 1), minimal(2, 2); g1 = ([(0, 2), (2, 1), (1, 3), (3, 4), (4, 0)], [2, 5]); o = HEAD + [r"\begin{tikzpicture}"]
     o += draw(*g1, 1, 0, 0, 2.2, r"$(2,3)$-flower, $n=1$, $k=1$", 1) + draw(*f2, 1, 4.6, 0, 3.4, r"$(2,3)$-flower, $n=2$, $k=1$", 2) + draw(*m1, 1, 8.7, 0, 2.6, r"$m=2$, $n=1$, $k=1$", 3) + draw(*m2, 1, 13.2, 0, 4.4, r"$m=2$, $n=2$, $k=1$", 4)
     (OUT / "networks.tex").write_text("\n".join(o + [r"\end{tikzpicture}", ""]))
 
