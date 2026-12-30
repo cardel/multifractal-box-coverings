@@ -15,8 +15,10 @@ The experiments compare the generalized dimensions D(q) estimated from box cover
 | `experiments/heuristics` | five metaheuristics on set C | `errors.csv`, `boxes.csv` |
 | `experiments/population` | population size of the genetic algorithm on set C | `errors.csv`, `boxes.csv` |
 | `experiments/optimum` | integer program on set D | `solver.csv`, `errors.csv`, `boxes.csv`, `data/` |
+| `experiments/growth` | metaheuristics and pool rule on set E, with four to six generations | `sums.csv` |
+| `experiments/radii` | three choices of radii on sets A to D; measures of the error, ideal covering and place where the boxes are saved | `sums.csv`, `pools.csv` |
 | `experiments/authors` | comparison with Liu et al. (2015) | `liu2015.csv` |
-| `figures` | the two figures, as pgfplots sources | |
+| `figures` | the four figures, as TikZ and pgfplots sources | |
 
 Each folder with an `analyze.py` has its tables in `results-tables.md`. In `smallest`, `run.py --tables` writes them.
 
@@ -28,7 +30,7 @@ A full run of `mechanism` also writes `variance.csv`, and one of `robustness` wr
 
 ## Designs
 
-Seven folders have a `DESIGN.md`, written before the run it describes, with the tests and the reading of each outcome. A note at the top gives the commits of the design and of the first results, and says what was removed from the copy. The commits belong to a private repository, so the dates cannot be checked from here. The designs number the experiments in the order in which they were run. Numbers 11 and 12 are not part of this article. The design of experiment 9, the comparison with Liu et al., is in `robustness`.
+Nine folders have a `DESIGN.md`, written before the run it describes, with the tests and the reading of each outcome. A note at the top gives the commits of the design and of the first results, and says what was removed from the copy. The commits belong to a private repository, so the dates cannot be checked from here. The designs number the experiments in the order in which they were run. Numbers 11 and 12 are not part of this article. The design of experiment 9, the comparison with Liu et al., is in `robustness`.
 
 Kiro, named in two designs, is an AI agent of AWS that reviewed them before the runs.
 
@@ -49,13 +51,13 @@ make tables figures
 | Command | What it does |
 |---|---|
 | `make tables` | writes the tables again from the CSV files |
-| `make figures` | writes the two figures again |
+| `make figures` | writes the four figures again |
 | `make optimum-check` | rebuilds the distances of set D (about 350 MB), evaluates the stored centers and compares the errors with the published ones |
 | `make quick` | runs a short version of six experiments, in files whose names start with `quick` |
 
 Run `make lib` first. A full run is then started inside each folder with `python run.py [workers]`, or `boxes.py`, `thesis.py` and `liu2015.py`. It replaces the CSV files. Set `OMP_NUM_THREADS=1` and `OPENBLAS_NUM_THREADS=1` first, because the programs already use one process per job. The seeds are fixed in the code.
 
-The integer program takes three steps, in `experiments/optimum`: `centers.py data`, `solver.py data` and `evaluate.py data`. The solver works with time limits, so another machine can return other coverings. HiGHS does not check the time inside some of its steps, and one radius took 2.7 hours. The folder `data/` keeps the centers that the article uses.
+The integer program takes three steps, in `experiments/optimum`: `centers.py data`, `solver.py data` and `evaluate.py data`. The solver works with time limits, so another machine can return other coverings. HiGHS does not check the time inside some of its steps, and one radius took 2.7 hours. The folder `data/` keeps the centers that the article uses. `experiments/radii/extra.py` reads the networks that `centers.py` writes, so its tables come ready in `extra-tables.md`.
 
 ## License
 

@@ -1,0 +1,25 @@
+% Written by experiments/growth/figure.py; do not edit.
+\definecolor{figblue}{HTML}{0072B2}\definecolor{figred}{HTML}{D55E00}\definecolor{figgreen}{HTML}{009E73}\definecolor{figpurple}{HTML}{8A4F7D}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.6cm}, width=0.48\linewidth, height=6cm, xmin=-0.3, xmax=10.3, xlabel={$q$}, ylabel={$D(q)$},
+  tick label style={font=\footnotesize}, label style={font=\small}, title style={font=\small, yshift=-1ex}, legend style={font=\footnotesize, draw=none, fill=none, legend columns=3, /tikz/every even column/.append style={column sep=1em}}]
+\nextgroupplot[title={$(3,5)$-flower, $n=4$}, legend to name=legspectra]
+\addplot[black, very thick] coordinates {(0,1.8928) (1,1.8928) (2,1.8928) (3,1.8928) (4,1.6825) (5,1.5773) (6,1.5142) (7,1.4722) (8,1.4421) (9,1.4196) (10,1.4021)};
+\addlegendentry{exact}
+\addplot[black!55, densely dotted, thick, mark=x, mark options={solid}] coordinates {(0,1.6130) (1,1.6224) (2,1.5867) (3,1.5504) (4,1.5124) (5,1.4751) (6,1.4415) (7,1.4128) (8,1.3891) (9,1.3695) (10,1.3534)};
+\addlegendentry{random balls, median}
+\addplot[figblue, thick, mark=*, mark size=1.6pt] coordinates {(0,1.7530) (1,1.6960) (2,1.6383) (3,1.5778) (4,1.5159) (5,1.4608) (6,1.4166) (7,1.3823) (8,1.3559) (9,1.3352) (10,1.3187)};
+\addlegendentry{random balls, fewest}
+\addplot[figgreen, densely dashed, thick, mark=square, mark size=1.5pt, mark options={solid}] coordinates {(0,1.7227) (1,1.6681) (2,1.6112) (3,1.5481) (4,1.4856) (5,1.4321) (6,1.3899) (7,1.3576) (8,1.3328) (9,1.3133) (10,1.2978)};
+\addlegendentry{genetic algorithm}
+\addplot[figred, densely dashdotted, thick, mark=triangle, mark options={solid}] coordinates {(0,1.5185) (1,1.4958) (2,1.4686) (3,1.4347) (4,1.3958) (5,1.3563) (6,1.3206) (7,1.2906) (8,1.2662) (9,1.2465) (10,1.2305)};
+\addlegendentry{particle swarm}
+\nextgroupplot[title={minimal model, $m=3$, $n=4$}]
+\addplot[black, very thick] coordinates {(0,1.7712) (1,1.7712) (2,1.5425) (3,1.1569) (4,1.0283) (5,0.9641) (6,0.9255) (7,0.8998) (8,0.8814) (9,0.8676) (10,0.8569)};
+\addplot[black!55, densely dotted, thick, mark=x, mark options={solid}] coordinates {(0,1.6326) (1,1.8477) (2,1.9144) (3,1.8469) (4,1.7419) (5,1.6615) (6,1.6066) (7,1.5681) (8,1.5401) (9,1.5189) (10,1.5022)};
+\addplot[figblue, thick, mark=*, mark size=1.6pt] coordinates {(0,1.7104) (1,1.8797) (2,1.6378) (3,1.2831) (4,1.1143) (5,1.0312) (6,0.9837) (7,0.9533) (8,0.9324) (9,0.9171) (10,0.9054)};
+\addplot[figgreen, densely dashed, thick, mark=square, mark size=1.5pt, mark options={solid}] coordinates {(0,1.4260) (1,1.4376) (2,1.2820) (3,1.1089) (4,0.9970) (5,0.9298) (6,0.8870) (7,0.8579) (8,0.8370) (9,0.8215) (10,0.8095)};
+\addplot[figred, densely dashdotted, thick, mark=triangle, mark options={solid}] coordinates {(0,1.7011) (1,1.6164) (2,1.4201) (3,1.2236) (4,1.1075) (5,1.0419) (6,1.0013) (7,0.9739) (8,0.9543) (9,0.9395) (10,0.9280)};
+\end{groupplot}
+\node at ($(group c1r1.south)!0.5!(group c2r1.south)+(0,-1.6cm)$) {\pgfplotslegendfromname{legspectra}};
+\end{tikzpicture}

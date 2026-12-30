@@ -17,10 +17,12 @@ tables: lib
 	for d in boxes mechanism robustness; do (cd $(X)/$$d && $(PY) analyze.py > results-tables.md) || exit 1; done
 	cd $(X)/smallest && $(PY) run.py --tables
 	for d in heuristics population optimum; do (cd $(X)/$$d && $(PY) analyze.py > /dev/null) || exit 1; done
+	cd $(X)/growth && $(PY) analyze.py > /dev/null && $(PY) analyze.py radii > /dev/null
+	cd $(X)/radii && $(PY) second.py
 
 figures:
 	cd $(X)/smallest && $(PY) figure.py
-	cd $(X)/heuristics && $(PY) figure.py
+	cd $(X)/growth && $(PY) figure.py
 
 quick: lib
 	cd $(X)/boxes && $(PY) boxes.py 2 --quick
