@@ -722,3 +722,13 @@ Written by `second.py`. Unplanned, after all the results were known.
 | C | k<n | 68 % to 77 % | 17 % to 54 % | 12 % to 23 % |
 | E | k<n | 21 % to 52 % | 10 % to 19 % | 5 % to 13 % |
 | E | k<=n | 20 % to 44 % | 10 % to 19 % | 4 % to 8 % |
+
+## Genetic algorithm (A) against annealing (B), largest error
+
+| Set | Radii | Networks | Boxes A/B | A fewer boxes in | Error A | Error B | Mean A-B | Hodges-Lehmann (95%) | A lower / equal / larger | p |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C | article | 17 | 1.010 | 12 | 0.914 | 0.787 | +0.127 | +0.080 (+0.029, +0.228) | 2 / 0 / 15 | 0.0003 |
+| C | k<=n | 17 | 1.001 | 12 | 0.996 | 0.891 | +0.105 | +0.064 (+0.010, +0.215) | 3 / 0 / 14 | 0.0348 |
+| C | k<n | 17 | 0.864 | 16 | 1.154 | 1.022 | +0.132 | +0.026 (-0.093, +0.324) | 8 / 0 / 9 | 0.6441 |
+| E | k<n | 15 | 0.858 | 15 | 0.570 | 0.535 | +0.035 | +0.023 (-0.024, +0.100) | 6 / 0 / 9 | 0.2524 |
+| E | k<=n | 15 | 0.884 | 15 | 0.526 | 0.479 | +0.048 | +0.033 (+0.007, +0.099) | 4 / 0 / 11 | 0.0151 |

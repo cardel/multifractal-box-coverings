@@ -9,6 +9,8 @@ H = Path(__file__).parent; OUT = H.parents[1] / "figures"; sys.path.insert(0, st
 HEAD = ["% Written by experiments/growth/figure.py; do not edit.", r"\definecolor{figblue}{HTML}{0072B2}\definecolor{figred}{HTML}{D55E00}\definecolor{figgreen}{HTML}{009E73}\definecolor{figpurple}{HTML}{8A4F7D}"]
 SMALL = {"flower-2-2-5", "flower-2-3-4", "flower-2-4-4", "flower-3-3-4", "minimal-2-4"}
 C, G = read(H.parent / "radii/sums.csv"), read(H / "sums.csv"); NC = sorted({k[0] for k in C}); NE = sorted({k[0] for k in G} - SMALL)
+import boxes as B  # noqa: E402
+A.DIA.update({n: int(B.build(n)[1]) for n in {*NC, *NE}})   # without it, choose() keeps radii beyond half the diameter
 NAME = {"de": ("Differential evolution", "o", "figblue"), "pso": ("Particle swarm", "triangle", "figred"), "aco": ("Ant colony", "square", "figgreen"), "ga": ("Genetic algorithm", "o", "figblue"), "sa": ("Annealing", "triangle", "figred")}
 
 

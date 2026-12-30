@@ -20,7 +20,7 @@ tables: lib
 	cd $(X)/growth && $(PY) analyze.py > /dev/null && $(PY) analyze.py radii > /dev/null
 	cd $(X)/radii && $(PY) second.py
 
-figures:
+figures: lib
 	cd $(X)/smallest && $(PY) figure.py
 	cd $(X)/growth && $(PY) figure.py
 

@@ -1,4 +1,4 @@
-"""Tables asked for by the second round of reviews. Unplanned; the ratios against the median and the split by the largest radius were asked for by the third round. No new covering is computed.
+"""Tables asked for by the second round of reviews. Unplanned; the ratios against the median and the split by the largest radius were asked for by the third round, and the comparison of two searches by the fourth. No new covering is computed.
 
 python second.py   -> second-tables.md
 """
@@ -80,4 +80,9 @@ for lab, S, N, mode in CASES:
 table("Error of the searches, by whether they use more boxes than the best of the pool at the largest radius", ["Set", "Radii", "Search", "More boxes: networks", "worse in", "mean diff.", "Not more: networks", "worse in", "mean diff."], rows)
 table("Networks whose radii change between k<=n and k<n", ["Set", "Change", "Networks"], [[l, sum(A.choose(n, z, "k<=n") != A.choose(n, z, "k<n") for n in N for z in [next(iter(S[n, "ball_fewest"].values()))]), len(N)] for l, S, N in (("A and B", P, NP), ("C", C, NC), ("E", E, NE))])
 table("Exact D(0) and error of the fewest balls relative to it", ["Set", "Radii", "Flowers u=2", "Flowers u>2", "Minimal"], [[l, m, *(" to ".join(f"{100 * f(v):.0f} %" for f in (min, max)) for g in (lambda n: n.startswith("flower-2-"), lambda n: n[0] == "f" and not n.startswith("flower-2-"), lambda n: n[0] == "m") for v in [[OUT["largest"](signed(S, n, "ball_fewest", m)) / exact(n)[0] for n in N if g(n)]])] for l, S, N, m in CASES])
+rows = []   # asked for by the fourth round: two searches with the same kind of boxes, against each other
+for lab, S, N, mode in CASES:
+    r, p = test(*(np.array([OUT["largest"](signed(S, n, m, mode)) for n in N]) for m in ("ga", "sa"))); b = np.array([A.boxes(S, n, "ga", "sa", mode) for n in N])
+    rows.append([lab, mode, len(N), f"{b.mean():.3f}", int((b < 1 - 1e-9).sum()), *r, f"{p:.4f}"])
+table("Genetic algorithm (A) against annealing (B), largest error", ["Set", "Radii", "Networks", "Boxes A/B", "A fewer boxes in", *HEAD[2:7], "p"], rows)
 (H / "second-tables.md").write_text("\n".join(out))

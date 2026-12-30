@@ -1,6 +1,8 @@
 # Box coverings and generalized dimensions: code and data
 
-Code and data for the article *Do metaheuristic box coverings improve the generalized dimensions of fractal scale-free networks?* (Carlos A. Delgado S., in preparation).
+Code and data for the article *Fewer boxes do not guarantee more accurate generalized dimensions of fractal scale-free networks* (Carlos A. Delgado S., in preparation).
+
+Archived version: https://doi.org/10.5281/zenodo.25798323
 
 The experiments compare the generalized dimensions D(q) estimated from box coverings with their exact values, on (u,v)-flowers and minimal models. The programs generate all the networks, so there is no input data to download.
 

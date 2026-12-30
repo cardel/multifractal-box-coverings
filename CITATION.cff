@@ -7,6 +7,9 @@ authors:
     given-names: "Carlos A."
     affiliation: "Universidad del Valle"
 version: "1.0.0"
+doi: 10.5281/zenodo.25798323
+date-released: 2026-12-30
+repository-code: "https://github.com/cardel/multifractal-box-coverings"
 license: Apache-2.0
 keywords:
   - complex networks
